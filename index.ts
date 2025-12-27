@@ -7,6 +7,7 @@ import {
   text,
   spinner,
   autocomplete,
+  log,
 } from "@clack/prompts";
 import { prisma } from "./lib/prisma";
 import { z } from "zod";
@@ -97,6 +98,42 @@ async function updateTask() {
   }
 }
 
+async function listTasks() {
+  const filteredTasks = await select({
+    message: "Select task to list",
+    options: [
+      { value: TaskStatus.TODO, label: "To do tasks" },
+      { value: TaskStatus.IN_PROGRESS, label: "In progress tasks" },
+      { value: TaskStatus.DONE, label: "Done tasks" },
+      { value: undefined, label: "All tasks" },
+    ],
+  });
+
+  if (isCancel(filteredTasks)) {
+    cancel("Operation cancelled.");
+    return;
+  }
+
+  const tasks = await prisma.task.findMany({
+    where: { status: filteredTasks },
+  });
+
+  if (tasks.length === 0) {
+    cancel("No tasks found.");
+    return;
+  }
+
+  tasks.forEach((task) => {
+    if (task.status === TaskStatus.DONE) {
+      log.success(`#${task.id} - ${task.description} [${task.status}]`);
+    } else if (task.status === TaskStatus.IN_PROGRESS) {
+      log.warn(`#${task.id} - ${task.description} [${task.status}]`);
+    } else {
+      log.info(`#${task.id} - ${task.description} [${task.status}]`);
+    }
+  });
+}
+
 async function main() {
   try {
     console.clear();
@@ -131,9 +168,9 @@ async function main() {
         // case "delete":
         //   await deleteTask();
         //   break;
-        // case "list":
-        //   await listTasks();
-        //   break;
+        case "list":
+          await listTasks();
+          break;
         // case "mark":
         //   await markTask();
         //   break;
