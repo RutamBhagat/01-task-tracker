@@ -125,13 +125,59 @@ async function listTasks() {
 
   tasks.forEach((task) => {
     if (task.status === TaskStatus.DONE) {
-      log.success(`#${task.id} - ${task.description} [${task.status}]`);
+      log.success(
+        `# ${task.id.toString().padStart(3, "0")} - ${task.description} [${
+          task.status
+        }]`
+      );
     } else if (task.status === TaskStatus.IN_PROGRESS) {
-      log.warn(`#${task.id} - ${task.description} [${task.status}]`);
+      log.warn(
+        `# ${task.id.toString().padStart(3, "0")} - ${task.description} [${
+          task.status
+        }]`
+      );
     } else {
-      log.info(`#${task.id} - ${task.description} [${task.status}]`);
+      log.info(
+        `# ${task.id.toString().padStart(3, "0")} - ${task.description} [${
+          task.status
+        }]`
+      );
     }
   });
+}
+
+async function deleteTask() {
+  const allTasks = await prisma.task.findMany();
+
+  if (allTasks.length === 0) {
+    cancel("No tasks found.");
+    return;
+  }
+
+  const task = await autocomplete({
+    message: "Select task to delete",
+    options: allTasks.map((task) => ({
+      value: task.id,
+      label: task.description,
+    })),
+  });
+
+  if (isCancel(task)) {
+    cancel("Operation cancelled.");
+    return;
+  }
+
+  const spin = spinner();
+  spin.start("Deleting task...");
+  try {
+    await prisma.task.delete({
+      where: { id: task },
+    });
+    spin.stop("Task deleted successfully.");
+  } catch (error) {
+    spin.stop("Failed to delete task.");
+    cancel("Failed to delete task. " + error);
+  }
 }
 
 async function main() {
@@ -165,9 +211,9 @@ async function main() {
         case "update":
           await updateTask();
           break;
-        // case "delete":
-        //   await deleteTask();
-        //   break;
+        case "delete":
+          await deleteTask();
+          break;
         case "list":
           await listTasks();
           break;
