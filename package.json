@@ -4,7 +4,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "bun run --watch index.ts",
+    "dev:todo": "bun run --watch src/todo/index.ts",
+    "dev:github": "bun run --watch src/github/index.ts",
     "build": "bun run build",
     "start": "bun run index.ts",
     "db:migrate": "bunx prisma migrate dev",
