@@ -3,6 +3,15 @@
   "module": "index.ts",
   "type": "module",
   "private": true,
+  "scripts": {
+    "dev": "bun run --watch index.ts",
+    "build": "bun run build",
+    "start": "bun run index.ts",
+    "db:migrate": "bunx prisma migrate dev",
+    "db:studio": "bun prisma studio --config ./prisma.config.ts",
+    "db:generate": "bunx prisma generate",
+    "db:push": "bunx prisma db push"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },
