@@ -1,12 +1,54 @@
-import { intro, outro, select, isCancel, cancel } from "@clack/prompts";
+import {
+  intro,
+  outro,
+  select,
+  isCancel,
+  cancel,
+  text,
+  spinner,
+} from "@clack/prompts";
 import { prisma } from "./lib/prisma";
+import { z } from "zod";
 import { TaskStatus } from "./prisma/generated/prisma/enums";
+
+async function addTask() {
+  const description = await text({
+    message: "Enter task description",
+    placeholder: "Buy groceries",
+    validate: (value) => {
+      const descriptionSchema = z
+        .string()
+        .trim()
+        .min(1, "Description is required.");
+      const result = descriptionSchema.safeParse(value);
+      return result.success ? undefined : result.error.issues[0]?.message;
+    },
+  });
+
+  if (isCancel(description)) {
+    cancel("Operation cancelled.");
+    return;
+  }
+
+  const spin = spinner();
+  spin.start("Adding task...");
+  try {
+    await prisma.task.create({
+      data: { description },
+    });
+    spin.stop("Task added successfully.");
+  } catch (error) {
+    spin.stop("Failed to add task.");
+    cancel("Failed to add task.");
+  }
+}
 
 async function main() {
   try {
     console.clear();
     intro("Task Tracker");
     let isRunning = true;
+
     while (isRunning) {
       const action = await select({
         message: "What would you like to do?",
@@ -19,13 +61,31 @@ async function main() {
           { value: "exit", label: "Exit" },
         ],
       });
+
       if (isCancel(action)) {
         cancel("Operation cancelled.");
         isRunning = false;
       }
+
       switch (action) {
+        case "add":
+          await addTask();
+          break;
+        // case "update":
+        //   await updateTask();
+        //   break;
+        // case "delete":
+        //   await deleteTask();
+        //   break;
+        // case "list":
+        //   await listTasks();
+        //   break;
+        // case "mark":
+        //   await markTask();
+        //   break;
         case "exit":
           isRunning = false;
+          break;
         default:
           break;
       }
