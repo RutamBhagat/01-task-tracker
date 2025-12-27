@@ -6,6 +6,7 @@ import {
   cancel,
   text,
   spinner,
+  autocomplete,
 } from "@clack/prompts";
 import { prisma } from "./lib/prisma";
 import { z } from "zod";
@@ -43,6 +44,59 @@ async function addTask() {
   }
 }
 
+async function updateTask() {
+  const allTasks = await prisma.task.findMany();
+
+  if (allTasks.length === 0) {
+    cancel("No tasks found.");
+    return;
+  }
+
+  const task = await autocomplete({
+    message: "Select task to update",
+    options: allTasks.map((task) => ({
+      value: task.id,
+      label: task.description,
+    })),
+  });
+
+  if (isCancel(task)) {
+    cancel("Operation cancelled.");
+    return;
+  }
+
+  const description = await text({
+    message: "Enter new task description",
+    placeholder: "Buy groceries",
+    validate: (value) => {
+      const descriptionSchema = z
+        .string()
+        .trim()
+        .min(1, "Description is required.");
+      const result = descriptionSchema.safeParse(value);
+      return result.success ? undefined : result.error.issues[0]?.message;
+    },
+  });
+
+  if (isCancel(description)) {
+    cancel("Operation cancelled.");
+    return;
+  }
+
+  const spin = spinner();
+  spin.start("Updating task...");
+  try {
+    await prisma.task.update({
+      where: { id: task },
+      data: { description },
+    });
+    spin.stop("Task updated successfully.");
+  } catch (error) {
+    spin.stop("Failed to update task.");
+    cancel("Failed to update task.");
+  }
+}
+
 async function main() {
   try {
     console.clear();
@@ -71,9 +125,9 @@ async function main() {
         case "add":
           await addTask();
           break;
-        // case "update":
-        //   await updateTask();
-        //   break;
+        case "update":
+          await updateTask();
+          break;
         // case "delete":
         //   await deleteTask();
         //   break;
