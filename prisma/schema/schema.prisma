@@ -17,7 +17,7 @@ enum TaskStatus {
 }
 
 model Task {
-  id          String     @id @default(uuid())
+  id          Int        @id @default(autoincrement())
   description String
   status      TaskStatus @default(TODO)
   createdAt   DateTime   @default(now())
