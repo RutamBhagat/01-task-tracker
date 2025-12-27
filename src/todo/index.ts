@@ -9,9 +9,9 @@ import {
   autocomplete,
   log,
 } from "@clack/prompts";
-import { prisma } from "./lib/prisma";
 import { z } from "zod";
-import { TaskStatus } from "./prisma/generated/prisma/enums";
+import { prisma } from "../../lib/prisma";
+import { TaskStatus } from "../../prisma/generated/prisma/enums";
 
 async function addTask() {
   const description = await text({

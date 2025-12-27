@@ -1,204 +1,42 @@
-[Master SQL with our new premium courseAnnouncing our SQL courseStart LearningVisit→](https://roadmap.sh/courses/sql)
+GitHub User Activity
 
-[Roadmap Logo](https://roadmap.sh/)[AI Tutor](https://roadmap.sh/ai)
-
-- Roadmaps
-- AI Tutor
-- [Upgrade to Pro](https://roadmap.sh/premium)
-
-[Login](https://roadmap.sh/login) [Sign Up](https://roadmap.sh/signup)
-
-[Back to Projects](https://roadmap.sh/backend/projects) [Project DetailDetails](https://roadmap.sh/projects/task-tracker) [Community SolutionsSolutions](https://roadmap.sh/projects/task-tracker/solutions)
-
-Programming LanguageCLIFilesystem
-
-beginner
-
-# Task Tracker
-
-Build a CLI app to track your tasks and manage your to-do list.
-
+Use GitHub API to fetch user activity and display it in the terminal.
 Start building, submit solution and get feedback from the community.
-
-Start Working
-
----
-
 2Submit Solution
-
----
-
 5 upvotes
-
----
-
 10 upvotes
 
-Task tracker is a project used to track and manage your tasks. In this task, you will build a simple command line interface (CLI) to track what you need to do, what you have done, and what you are currently working on. This project will help you practice your programming skills, including working with the filesystem, handling user inputs, and building a simple CLI application.
+In this project, you will build a simple command line interface (CLI) to fetch the recent activity of a GitHub user and display it in the terminal. This project will help you practice your programming skills, including working with APIs, handling JSON data, and building a simple CLI application.
+Requirements
 
-## Requirements
+The application should run from the command line, accept the GitHub username as an argument, fetch the user's recent activity using the GitHub API, and display it in the terminal. The user should be able to:
 
-The application should run from the command line, accept user actions and inputs as arguments, and store the tasks in a JSON file. The user should be able to:
+    Provide the GitHub username as an argument when running the CLI.
+    bash
 
-- Add, Update, and Delete tasks
+github-activity <username>
 
-- Mark a task as in progress or done
+Fetch the recent activity of the specified GitHub user using the GitHub API. You can use the following endpoint to fetch the user's activity:
+javascript
 
-- List all tasks
+# https://api.github.com/users/<username>/events
+# Example: https://api.github.com/users/kamranahmedse/events
 
-- List all tasks that are done
+Display the fetched activity in the terminal.
+javascript
 
-- List all tasks that are not done
+    Output:
+    - Pushed 3 commits to kamranahmedse/developer-roadmap
+    - Opened a new issue in kamranahmedse/developer-roadmap
+    - Starred kamranahmedse/developer-roadmap
+    - ...
 
-- List all tasks that are in progress
+    You can learn more about the GitHub API here.
 
-Here are some constraints to guide the implementation:
+    Handle errors gracefully, such as invalid usernames or API failures.
 
-- You can use any programming language to build this project.
+    Use a programming language of your choice to build this project.
 
-- Use positional arguments in command line to accept user inputs.
+    Do not use any external libraries or frameworks to fetch the GitHub activity.
 
-- Use a JSON file to store the tasks in the current directory.
-
-- The JSON file should be created if it does not exist.
-
-- Use the native file system module of your programming language to interact with the JSON file.
-
-- Do not use any external libraries or frameworks to build this project.
-
-- Ensure to handle errors and edge cases gracefully.
-
-### Example
-
-The list of commands and their usage is given below:
-
-bash
-
-```
-# Adding a new task
-task-cli add "Buy groceries"
-# Output: Task added successfully (ID: 1)
-
-# Updating and deleting tasks
-task-cli update 1 "Buy groceries and cook dinner"
-task-cli delete 1
-
-# Marking a task as in progress or done
-task-cli mark-in-progress 1
-task-cli mark-done 1
-
-# Listing all tasks
-task-cli list
-
-# Listing tasks by status
-task-cli list done
-task-cli list todo
-task-cli list in-progress
-```
-
-### Task Properties
-
-Each task should have the following properties:
-
-- `id`: A unique identifier for the task
-
-- `description`: A short description of the task
-
-- `status`: The status of the task (`todo`, `in-progress`, `done`)
-
-- `createdAt`: The date and time when the task was created
-
-- `updatedAt`: The date and time when the task was last updated
-
-Make sure to add these properties to the JSON file when adding a new task and update them when updating a task.
-
----
-
-## Getting Started
-
-Here are a few steps to help you get started with the Task Tracker CLI project:
-
-### Set Up Your Development Environment
-
-- Choose a programming language you are comfortable with (e.g., Python, JavaScript, etc.).
-
-- Ensure you have a code editor or IDE installed (e.g., VSCode, PyCharm).
-
-### Project Initialization
-
-- Create a new project directory for your Task Tracker CLI.
-
-- Initialize a version control system (e.g., Git) to manage your project.
-
-### Implementing Features
-
-- Start by creating a basic CLI structure to handle user inputs.
-
-- Implement each feature one by one, ensuring to test thoroughly before moving to the next e.g. implement adding task functionality first, listing next, then updating, marking as in progress, etc.
-
-### Testing and Debugging
-
-- Test each feature individually to ensure they work as expected. Look at the JSON file to verify that the tasks are being stored correctly.
-
-- Debug any issues that arise during development.
-
-### Finalizing the Project
-
-- Ensure all features are implemented and tested.
-
-- Clean up your code and add comments where necessary.
-
-- Write a good readme file on how to use your Task Tracker CLI.
-
----
-
-By the end of this project, you will have developed a practical tool that can help you or others manage tasks efficiently. This project lays a solid foundation for more advanced programming projects and real-world applications.
-
-Happy coding!
-
-Join the Community
-
-roadmap.sh is the [6th most starred project on GitHub](https://github.com/search?o=desc&q=stars%3A%3E100000&s=stars&type=Repositories) and is visited by hundreds of thousands of developers every month.
-
-Rank 6th out of 28M!
-
-346K
-
-GitHub Stars
-
-[Star us on GitHub\\
-Help us reach #1](https://github.com/kamranahmedse/developer-roadmap)
-
-+90kevery month
-
-+2.1M
-
-Registered Users
-
-[Register yourself\\
-Commit to your growth](https://roadmap.sh/signup)
-
-+2kevery month
-
-43K
-
-Discord Members
-
-[Join on Discord\\
-Join the community](https://roadmap.sh/discord)
-
-[Roadmaps](https://roadmap.sh/roadmaps) [Guides](https://roadmap.sh/guides) [FAQs](https://roadmap.sh/about) [YouTube](https://youtube.com/theroadmap?sub_confirmation=1)
-
-[roadmap.sh](https://roadmap.sh/) by [@kamrify@kamrify](https://x.com/kamrify)
-
-Community created roadmaps, best practices, projects, articles, resources and journeys to help you choose your path and grow in your career.
-
-© roadmap.sh· [Terms](https://roadmap.sh/terms)· [Privacy](https://roadmap.sh/privacy)· [Follow on LinkedIn](https://www.linkedin.com/company/roadmapsh) [Subscribe to YouTube channel](https://youtube.com/theroadmap?sub_confirmation=1) [Follow on Twitter](https://twitter.com/roadmapsh) [Follow on Blusky](http://roadmapsh.bsky.social/)
-
-[![ThewNewStack](https://roadmap.sh/img/tns-sm.png)](https://thenewstack.io/)
-
-The top DevOps resource for Kubernetes, cloud-native computing, and large-scale development and deployment.
-
-[DevOps](https://thenewstack.io/category/devops?utm_source=roadmap.sh&utm_medium=Referral&utm_campaign=Footer)· [Kubernetes](https://thenewstack.io/category/kubernetes?utm_source=roadmap.sh&utm_medium=Referral&utm_campaign=Footer)· [Cloud-Native](https://thenewstack.io/category/cloud-native?utm_source=roadmap.sh&utm_medium=Referral&utm_campaign=Footer)
-
-Cookie Settings
+If you are looking to build a more advanced version of this project, you can consider adding features like filtering the activity by event type, displaying the activity in a more structured format, or caching the fetched data to improve performance. You can also explore other endpoints of the GitHub API to fetch additional information about the user or their repositories.
