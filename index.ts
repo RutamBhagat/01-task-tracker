@@ -125,23 +125,11 @@ async function listTasks() {
 
   tasks.forEach((task) => {
     if (task.status === TaskStatus.DONE) {
-      log.success(
-        `# ${task.id.toString().padStart(3, "0")} - ${task.description} [${
-          task.status
-        }]`
-      );
+      log.success(`# ${task.id} - ${task.description} [${task.status}]`);
     } else if (task.status === TaskStatus.IN_PROGRESS) {
-      log.warn(
-        `# ${task.id.toString().padStart(3, "0")} - ${task.description} [${
-          task.status
-        }]`
-      );
+      log.warn(`# ${task.id} - ${task.description} [${task.status}]`);
     } else {
-      log.info(
-        `# ${task.id.toString().padStart(3, "0")} - ${task.description} [${
-          task.status
-        }]`
-      );
+      log.info(`# ${task.id} - ${task.description} [${task.status}]`);
     }
   });
 }
@@ -177,6 +165,54 @@ async function deleteTask() {
   } catch (error) {
     spin.stop("Failed to delete task.");
     cancel("Failed to delete task. " + error);
+  }
+}
+
+async function markTask() {
+  const allTasks = await prisma.task.findMany();
+  if (allTasks.length === 0) {
+    cancel("No tasks found.");
+    return;
+  }
+
+  const task = await autocomplete({
+    message: "Select task to mark",
+    options: allTasks.map((task) => ({
+      value: task.id,
+      label: task.description,
+    })),
+  });
+
+  if (isCancel(task)) {
+    cancel("Operation cancelled.");
+    return;
+  }
+
+  const status = await select({
+    message: "Select status to mark",
+    options: [
+      { value: TaskStatus.TODO, label: "To do" },
+      { value: TaskStatus.IN_PROGRESS, label: "In progress" },
+      { value: TaskStatus.DONE, label: "Done" },
+    ],
+  });
+
+  if (isCancel(status)) {
+    cancel("Operation cancelled.");
+    return;
+  }
+
+  const spin = spinner();
+  spin.start("Marking task...");
+  try {
+    await prisma.task.update({
+      where: { id: task },
+      data: { status },
+    });
+    spin.stop("Task marked successfully.");
+  } catch (error) {
+    spin.stop("Failed to mark task.");
+    cancel("Failed to mark task. " + error);
   }
 }
 
@@ -217,9 +253,9 @@ async function main() {
         case "list":
           await listTasks();
           break;
-        // case "mark":
-        //   await markTask();
-        //   break;
+        case "mark":
+          await markTask();
+          break;
         case "exit":
           isRunning = false;
           break;
